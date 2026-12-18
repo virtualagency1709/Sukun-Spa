@@ -10,9 +10,9 @@ export const DEFAULT_STORE: DatabaseStore = {
     phone_tel: "+917303371420",
     whatsapp_number: "917303371420",
     email: "concierge@sukunspa.in",
-    address: "M-42, Greater Kailash II, New Delhi, Delhi 110048",
+    address: "Main Bazar, Near Metro Station Paharganj, New Delhi",
     map_embed_url:
-      "https://www.google.com/maps?q=Greater+Kailash+II+New+Delhi+110048&output=embed",
+      "https://www.google.com/maps?q=Main+Bazar+Paharganj+New+Delhi&output=embed",
     timings_label: "10:00 AM – 10:00 PM, All Days",
     open_hour: 10,
     close_hour: 22,

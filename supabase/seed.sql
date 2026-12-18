@@ -14,7 +14,7 @@ INSERT INTO site_settings (
   '+917303371420',
   '917303371420',
   'concierge@sukunspa.in',
-  'M-42, Greater Kailash II, New Delhi, Delhi 110048',
+  'Main Bazar, Near Metro Station Paharganj, New Delhi',
   '10:00 AM – 10:00 PM, All Days',
   10,
   22,
