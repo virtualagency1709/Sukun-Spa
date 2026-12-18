@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0d0d0d;
+  --color-charcoal: #141414;
+  --color-charcoal-light: #1c1a16;
+  --color-gold: #c9a227;
+  --color-gold-bright: #d4af37;
+  --color-gold-soft: #e6cc7a;
+  --color-ivory: #f5f0e6;
+  --color-muted: #a69d8b;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0d0d0d;
+  color: #f5f0e6;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #f5f0e6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 162, 39, 0.7) 50%,
+    transparent 100%
+  );
+}
+
+.luxury-card {
+  background: linear-gradient(145deg, rgba(24, 22, 18, 0.95), rgba(13, 13, 13, 0.98));
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.luxury-card:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 10px 35px -10px rgba(201, 162, 39, 0.22);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f3dc8c 0%, #c9a227 50%, #e5c158 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
