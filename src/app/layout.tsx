@@ -27,7 +27,8 @@ const poppins = Poppins({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sukun-spa.vercel.app";
+  const baseUrl = rawUrl.startsWith("http") ? rawUrl : `https://${rawUrl}`;
 
   return {
     metadataBase: new URL(baseUrl),

@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 import crypto from "crypto";
 import { Pool } from "pg";
@@ -14,8 +15,15 @@ import type {
   Therapist,
 } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+);
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "sukun-spa-data")
+  : path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
+
+let memoryStore: DatabaseStore | null = null;
 
 let pgPool: Pool | null = null;
 function getPool(): Pool | null {
@@ -39,15 +47,24 @@ let writeLock: Promise<void> = Promise.resolve();
 async function readLocalStore(): Promise<DatabaseStore> {
   try {
     const raw = await fs.readFile(STORE_PATH, "utf-8");
-    return JSON.parse(raw) as DatabaseStore;
+    const parsed = JSON.parse(raw) as DatabaseStore;
+    memoryStore = parsed;
+    return parsed;
   } catch {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(
-      STORE_PATH,
-      JSON.stringify(DEFAULT_STORE, null, 2),
-      "utf-8"
-    );
-    return structuredClone(DEFAULT_STORE);
+    if (!memoryStore) {
+      memoryStore = structuredClone(DEFAULT_STORE);
+    }
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      await fs.writeFile(
+        STORE_PATH,
+        JSON.stringify(memoryStore, null, 2),
+        "utf-8"
+      );
+    } catch {
+      // Ignore write errors on read-only environments; memoryStore still serves data
+    }
+    return memoryStore;
   }
 }
 
@@ -58,8 +75,13 @@ async function mutateLocalStore<T>(
   const run = async () => {
     const store = await readLocalStore();
     result = await fn(store);
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(STORE_PATH, JSON.stringify(store, null, 2), "utf-8");
+    memoryStore = store;
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      await fs.writeFile(STORE_PATH, JSON.stringify(store, null, 2), "utf-8");
+    } catch {
+      // Ignore write errors on read-only environments
+    }
   };
   writeLock = writeLock.then(run, run);
   await writeLock;
