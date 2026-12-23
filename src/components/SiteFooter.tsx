@@ -11,13 +11,13 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 overflow-hidden rounded-full bg-[#f8f4ec] p-1 ring-1 ring-[#C9A227]/70">
+              <div className="relative h-14 w-14 overflow-hidden rounded-xl bg-black p-0.5 ring-1 ring-[#C9A227]/70">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo.jpg"
                   alt={settings.spa_name}
                   fill
-                  sizes="48px"
-                  className="object-contain p-0.5"
+                  sizes="56px"
+                  className="object-contain"
                 />
               </div>
               <div>
@@ -121,8 +121,16 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p>
             © {new Date().getFullYear()} {settings.spa_name}. All rights reserved.
           </p>
-          <p className="text-[#C9A227]/80">
-            Crafted for Tranquility • Delhi NCR
+          <p className="text-[#a69d8b]">
+            Powered by{" "}
+            <a
+              href="https://virtualagency.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D4AF37] hover:underline"
+            >
+              Virtual Agency
+            </a>
           </p>
         </div>
       </div>

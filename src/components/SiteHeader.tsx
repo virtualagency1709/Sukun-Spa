@@ -21,22 +21,22 @@ export default function SiteHeader({ settings }: { settings: SiteSettings }) {
     <header className="sticky top-0 z-50 border-b border-[#C9A227]/20 bg-[#0d0d0d]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative h-11 w-11 overflow-hidden rounded-full bg-[#f8f4ec] p-1 ring-1 ring-[#C9A227]/70 transition-transform group-hover:scale-105">
+          <div className="relative h-12 w-12 overflow-hidden rounded-xl bg-black p-0.5 ring-1 ring-[#C9A227]/70 transition-transform group-hover:scale-105">
             <Image
-              src="/images/logo.png"
+              src="/images/logo.jpg"
               alt={`${settings.spa_name} Logo`}
               fill
-              sizes="44px"
-              className="object-contain p-0.5"
+              sizes="48px"
+              className="object-contain"
               priority
             />
           </div>
           <div>
-            <span className="block font-[family-name:var(--font-cinzel)] text-lg font-semibold tracking-wider text-[#f5f0e6]">
+            <span className="block font-[family-name:var(--font-cinzel)] text-base font-semibold tracking-wider text-[#f5f0e6] sm:text-lg">
               {settings.spa_name}
             </span>
             <span className="block text-[10px] uppercase tracking-[0.22em] text-[#C9A227]">
-              Luxury Wellness
+              Relax • Rejuvenate • Revive
             </span>
           </div>
         </Link>

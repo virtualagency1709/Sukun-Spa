@@ -17,6 +17,7 @@ import {
   Tag,
 } from "lucide-react";
 import type { Offer, Review, ServiceItem, SiteSettings } from "@/lib/types";
+import { ALL_SPA_OFFERINGS } from "@/lib/seed-data";
 import { ServiceIcon } from "./ServiceIcon";
 import ServiceDetailModal from "./ServiceDetailModal";
 
@@ -140,19 +141,19 @@ export default function HomeClient({
           transition={{ duration: 0.8 }}
           className="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center"
         >
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#f8f4ec] p-1.5 ring-2 ring-[#C9A227] shadow-2xl shadow-[#C9A227]/30">
+          <div className="mx-auto mb-6 flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-black p-1 ring-2 ring-[#C9A227] shadow-2xl shadow-[#C9A227]/30">
             <Image
-              src="/images/logo.png"
+              src="/images/logo.jpg"
               alt={settings.spa_name}
-              width={72}
-              height={72}
+              width={108}
+              height={108}
               className="object-contain"
               priority
             />
           </div>
 
           <p className="mb-3 font-[family-name:var(--font-cinzel)] text-xs font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">
-            {settings.spa_name} • Delhi
+            {settings.spa_name} • 4.9★ (225 Reviews)
           </p>
 
           <h1 className="font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-tight text-white sm:text-6xl">
@@ -240,9 +241,9 @@ export default function HomeClient({
               </div>
               <div>
                 <span className="block font-[family-name:var(--font-cinzel)] text-2xl font-bold text-[#D4AF37]">
-                  7 Days
+                  24 Hrs
                 </span>
-                <span className="text-xs text-[#a69d8b]">10 AM – 10 PM Open</span>
+                <span className="text-xs text-[#a69d8b]">Open All Days</span>
               </div>
             </div>
             <div className="pt-2">
@@ -321,6 +322,37 @@ export default function HomeClient({
               </motion.div>
             );
           })}
+        </div>
+
+        {/* Full 30+ Services & Amenities Directory */}
+        <div className="luxury-card mt-12 rounded-2xl p-6 sm:p-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold text-white">
+                All Wellness Treatments &amp; Amenities
+              </h3>
+              <p className="text-xs text-[#a69d8b]">
+                Everything available at our Paharganj Wellness Centre — tap any to book
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="text-xs font-semibold text-[#D4AF37] hover:underline"
+            >
+              Explore Full Menu →
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ALL_SPA_OFFERINGS.map((item) => (
+              <Link
+                key={item}
+                href={`/book`}
+                className="rounded-full border border-[#C9A227]/30 bg-[#0d0d0d] px-3.5 py-1.5 text-xs text-[#f5f0e6] transition hover:border-[#D4AF37] hover:bg-[#C9A227]/15 hover:text-[#D4AF37]"
+              >
+                {item}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

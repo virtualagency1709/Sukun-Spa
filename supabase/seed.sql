@@ -7,17 +7,17 @@ INSERT INTO site_settings (
   email, address, timings_label, open_hour, close_hour, slot_interval_minutes, max_concurrent_therapists
 ) VALUES (
   'default',
-  'Sukun Spa',
-  'Walk In & Feel The Difference',
-  'Visit us for ultimate relaxation and wellness',
+  'B2B Massage Spa Paharganj',
+  'Relax • Rejuvenate • Revive',
+  '4.9★ Rated Luxury Spa & Wellness Centre in Paharganj, New Delhi — Open 24 Hours',
   '+91 73033 71420',
   '+917303371420',
   '917303371420',
-  'concierge@sukunspa.in',
-  'Main Bazar, Near Metro Station Paharganj, New Delhi',
-  '10:00 AM – 10:00 PM, All Days',
-  10,
-  22,
+  'concierge@b2bmassagespa.in',
+  '3484, Sang Trashan Marg, Ratan Lal Market, Kaseru Walan, Paharganj, New Delhi, Delhi 110055',
+  'Open 24 Hours • All Days',
+  0,
+  24,
   30,
   3
 ) ON CONFLICT (id) DO NOTHING;

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ServiceItem, SiteSettings } from "@/lib/types";
+import { ALL_SPA_OFFERINGS } from "@/lib/seed-data";
 import { ServiceIcon } from "./ServiceIcon";
 import ServiceDetailModal from "./ServiceDetailModal";
 
@@ -92,6 +93,26 @@ export default function ServicesClient({
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="luxury-card mt-12 rounded-2xl p-6 sm:p-8">
+        <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-white">
+          Complete Directory of Services &amp; Facilities
+        </h2>
+        <p className="mt-1 text-xs text-[#a69d8b]">
+          Open 24 Hours • Private Suites • Couples, Groups &amp; Spa Parties
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          {ALL_SPA_OFFERINGS.map((item) => (
+            <Link
+              key={item}
+              href="/book"
+              className="rounded-full border border-[#C9A227]/30 bg-[#0d0d0d] px-4 py-2 text-xs text-[#f5f0e6] transition hover:border-[#D4AF37] hover:bg-[#C9A227]/15 hover:text-[#D4AF37]"
+            >
+              {item}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <ServiceDetailModal
