@@ -90,10 +90,10 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
             </ul>
           </div>
 
-          {/* Legal & Admin */}
+          {/* Legal */}
           <div>
             <h4 className="mb-4 font-[family-name:var(--font-cinzel)] text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A227]">
-              Policies &amp; Portal
+              Policies
             </h4>
             <ul className="space-y-2.5">
               <li>
@@ -104,11 +104,6 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
               <li>
                 <Link href="/terms" className="hover:text-[#f5f0e6]">
                   Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="text-[#C9A227]/80 hover:text-[#D4AF37]">
-                  Admin Dashboard →
                 </Link>
               </li>
             </ul>
