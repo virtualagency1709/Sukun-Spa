@@ -40,9 +40,9 @@ export const DEFAULT_STORE: DatabaseStore = {
     tagline: "Relax • Rejuvenate • Revive",
     sub_tagline:
       "4.9★ Rated Luxury Spa & Wellness Centre in Paharganj, New Delhi — Open 24 Hours",
-    phone: "+91 73033 71420",
-    phone_tel: "+917303371420",
-    whatsapp_number: "917303371420",
+    phone: "+91 78275 43793",
+    phone_tel: "+917827543793",
+    whatsapp_number: "917827543793",
     email: "concierge@b2bmassagespa.in",
     address:
       "3484, Sang Trashan Marg, Ratan Lal Market, Kaseru Walan, Paharganj, New Delhi, Delhi 110055",
